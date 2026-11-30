@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crédito Rural Inteligente | Simulador e Análise Técnica</title>
+  <title>FieldCap | Rural Credit Intelligence & Technical Feasibility</title>
   <style>
     :root {
       --bg: #f5f6f4;
@@ -17,12 +17,12 @@
       --text: #1c2420;
       --text-muted: #5a6660;
       --border: #d8dfd9;
-      --badge-entrada-bg: #e6f4ea;
-      --badge-entrada-text: #137333;
-      --badge-medio-bg: #fef7e0;
-      --badge-medio-text: #b06000;
-      --badge-avancado-bg: #e8f0fe;
-      --badge-avancado-text: #1967d2;
+      --badge-entry-bg: #e6f4ea;
+      --badge-entry-text: #137333;
+      --badge-mid-bg: #fef7e0;
+      --badge-mid-text: #b06000;
+      --badge-adv-bg: #e8f0fe;
+      --badge-adv-text: #1967d2;
       --radius: 12px;
       --shadow: 0 4px 20px rgba(27, 67, 50, 0.06);
     }
@@ -41,7 +41,7 @@
       padding-bottom: 48px;
     }
 
-    /* Top Bar */
+    /* Header */
     header {
       background-color: var(--primary);
       color: #ffffff;
@@ -50,7 +50,7 @@
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -60,7 +60,7 @@
     }
 
     .brand {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -68,11 +68,11 @@
     .brand span {
       font-weight: 400;
       opacity: 0.85;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: block;
     }
 
-    /* Mode Switcher (Produtor vs Interno) */
+    /* Mode Switcher */
     .mode-switch {
       display: flex;
       background: rgba(0, 0, 0, 0.25);
@@ -87,7 +87,7 @@
       color: rgba(255, 255, 255, 0.8);
       padding: 8px 14px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -100,7 +100,7 @@
 
     /* Main Container */
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 28px auto 0;
       padding: 0 20px;
     }
@@ -126,7 +126,7 @@
 
     .intro-block p {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     /* Grid Layout */
@@ -153,7 +153,7 @@
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 18px;
@@ -177,13 +177,13 @@
     }
 
     .control-label {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
     }
 
     .control-value {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--primary);
     }
@@ -200,12 +200,19 @@
     .range-limits {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
-    /* Segmented Selector */
+    /* Crop Grid & Segmented Selector */
+    .crop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -218,7 +225,7 @@
       background: var(--surface-alt);
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
@@ -241,7 +248,7 @@
     }
 
     .kpi-label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
@@ -249,7 +256,7 @@
     }
 
     .kpi-main {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: var(--primary);
       margin: 4px 0;
@@ -257,7 +264,7 @@
     }
 
     .kpi-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--accent);
       font-weight: 600;
     }
@@ -266,7 +273,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .kpi-mini {
@@ -276,7 +283,7 @@
     }
 
     .kpi-mini .val {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
       margin-top: 2px;
@@ -287,25 +294,36 @@
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
 
-    .badge-entrada {
-      background: var(--badge-entrada-bg);
-      color: var(--badge-entrada-text);
+    .badge-entry {
+      background: var(--badge-entry-bg);
+      color: var(--badge-entry-text);
     }
 
-    .badge-medio {
-      background: var(--badge-medio-bg);
-      color: var(--badge-medio-text);
+    .badge-mid {
+      background: var(--badge-mid-bg);
+      color: var(--badge-mid-text);
     }
 
-    .badge-avancado {
-      background: var(--badge-avancado-bg);
-      color: var(--badge-avancado-text);
+    .badge-adv {
+      background: var(--badge-adv-bg);
+      color: var(--badge-adv-text);
+    }
+
+    /* Technical Note */
+    .tech-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #f9faf9;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border-radius: 0 6px 6px 0;
     }
 
     /* Opt-in Checkbox */
@@ -318,7 +336,7 @@
       padding: 12px;
       border-radius: 8px;
       margin-bottom: 18px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text);
       cursor: pointer;
     }
@@ -341,7 +359,7 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       padding: 14px 20px;
       border-radius: 8px;
       border: none;
@@ -354,7 +372,7 @@
     }
 
     .footnote {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 12px;
       text-align: center;
@@ -371,14 +389,14 @@
       justify-content: space-between;
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .breakdown-list li:last-child {
       border-bottom: none;
       font-weight: 700;
       color: var(--primary);
-      font-size: 1rem;
+      font-size: 0.98rem;
       padding-top: 14px;
     }
 
@@ -386,7 +404,7 @@
       background: var(--surface-alt);
       border-left: 3px solid var(--primary);
       padding: 12px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text);
       margin-top: 16px;
       border-radius: 0 8px 8px 0;
@@ -398,45 +416,55 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        AgroCrédito & Estratégia
-        <span>Simulador de Captação Rural e Viabilidade</span>
+        FieldCap
+        <span>Rural Credit Intelligence & Technical Feasibility</span>
       </div>
       <div class="mode-switch">
-        <button class="mode-btn active" onclick="switchMode('produtor', this)">Visão do Produtor</button>
-        <button class="mode-btn" onclick="switchMode('interno', this)">Painel Interno (Repasse)</button>
+        <button class="mode-btn active" onclick="switchMode('producer', this)">Producer Simulator</button>
+        <button class="mode-btn" onclick="switchMode('internal', this)">Internal Fee Control</button>
       </div>
     </div>
   </header>
 
   <main>
     <!-- =========================================================
-         ABA 1: VISÃO DO PRODUTOR RURAL (PÚBLICA)
+         TAB 1: PRODUCER SIMULATOR (PUBLIC VIEW)
     ========================================================== -->
-    <section id="view-produtor" class="view-section active">
+    <section id="view-producer" class="view-section active">
       <div class="intro-block">
-        <h1>Simule seu potencial de Crédito Rural</h1>
-        <p>Calcule rapidamente o volume estimado de recursos com juros controlados para custeio ou investimento na sua propriedade.</p>
+        <h1>Simulate your Rural Credit potential in seconds</h1>
+        <p>Estimate your subsidized financing limit based on productive area, expected yield, and official technical cost coefficients.</p>
       </div>
 
       <div class="grid-2">
-        <!-- Coluna de Controles -->
+        <!-- Left Column: Farm Parameters -->
         <div class="card">
           <div class="card-title">
-            <span>Dados da Propriedade</span>
-            <span id="prod-badge" class="badge badge-medio">Perfil Médio</span>
+            <span>Farm & Production Data</span>
+            <span id="prod-badge" class="badge badge-mid">Mid-Tier Profile</span>
           </div>
 
           <div class="control-group">
-            <label class="control-label" style="display:block; margin-bottom:8px;">Finalidade Principal</label>
-            <div class="segmented" id="finalidade-selector">
-              <div class="seg-option active" data-val="Custeio de Safra" onclick="selectFinalidade(this)">Custeio de Safra</div>
-              <div class="seg-option" data-val="Investimento / Estrutura" onclick="selectFinalidade(this)">Investimento / Máquinas</div>
+            <label class="control-label" style="display:block; margin-bottom:8px;">Primary Commodity / Activity</label>
+            <div class="crop-grid" id="crop-selector">
+              <div class="seg-option active" data-crop="cafe" onclick="selectCrop(this)">Coffee (Arabica)</div>
+              <div class="seg-option" data-crop="soja" onclick="selectCrop(this)">Soybeans</div>
+              <div class="seg-option" data-crop="milho" onclick="selectCrop(this)">Corn / Cereals</div>
+              <div class="seg-option" data-crop="pecuaria" onclick="selectCrop(this)">Cattle / Pasture</div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" style="display:block; margin-bottom:8px;">Credit Purpose</label>
+            <div class="segmented" id="purpose-selector">
+              <div class="seg-option active" data-purpose="custeio" onclick="selectPurpose(this)">Crop Costing (Custeio)</div>
+              <div class="seg-option" data-purpose="investimento" onclick="selectPurpose(this)">CapEx / Machinery</div>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-header">
-              <span class="control-label">Área produtiva (hectares)</span>
+              <span class="control-label">Productive Area (hectares)</span>
               <span class="control-value" id="lbl-hectares">30 ha</span>
             </div>
             <input type="range" id="inp-hectares" min="2" max="400" step="1" value="30" oninput="updateProducerSim()" />
@@ -447,170 +475,161 @@
             </div>
           </div>
 
-          <div class="control-group">
-            <div class="control-header">
-              <span class="control-label">Custeio / Investimento por hectare</span>
-              <span class="control-value" id="lbl-custo-ha">R$ 12.000</span>
-            </div>
-            <input type="range" id="inp-custo-ha" min="3000" max="35000" step="500" value="12000" oninput="updateProducerSim()" />
-            <div class="range-limits">
-              <span>R$ 3.000/ha</span>
-              <span>R$ 18.000/ha</span>
-              <span>R$ 35.000/ha</span>
-            </div>
-          </div>
-
           <div class="control-group" style="margin-bottom:0;">
             <div class="control-header">
-              <span class="control-label">Horizonte de planejamento</span>
-              <span class="control-value" id="lbl-anos">1 safra</span>
+              <span class="control-label" id="lbl-yield-title">Expected Yield (bags / ha)</span>
+              <span class="control-value" id="lbl-yield">32 bags/ha</span>
             </div>
-            <input type="range" id="inp-anos" min="1" max="5" step="1" value="1" oninput="updateProducerSim()" />
+            <input type="range" id="inp-yield" min="15" max="65" step="1" value="32" oninput="updateProducerSim()" />
             <div class="range-limits">
-              <span>1 safra</span>
-              <span>3 safras</span>
-              <span>5 safras</span>
+              <span id="lim-yield-min">15 bags/ha</span>
+              <span id="lim-yield-mid">40 bags/ha</span>
+              <span id="lim-yield-max">65 bags/ha</span>
             </div>
           </div>
         </div>
 
-        <!-- Coluna de Resultado e CTA WhatsApp -->
+        <!-- Right Column: Bank Estimation & WhatsApp Handoff -->
         <div class="card">
           <div class="card-title">
-            <span>Resultado Estimado</span>
+            <span>Estimated Bank Eligibility</span>
           </div>
 
           <div class="kpi-box">
-            <div class="kpi-label">Potencial de Crédito na Operação</div>
-            <div class="kpi-main" id="res-credito-atual">R$ 360.000</div>
-            <div class="kpi-sub" id="res-enquadramento">Enquadramento sugerido: Pronamp</div>
+            <div class="kpi-label">Estimated Credit Limit</div>
+            <div class="kpi-main" id="res-credit-limit">R$ 432.000</div>
+            <div class="kpi-sub" id="res-bracket">Suggested Bracket: Pronamp (Mid-Size Producer)</div>
           </div>
 
           <div class="kpi-row">
             <div class="kpi-mini">
-              <div class="kpi-label">Economia vs. Juros Comuns</div>
-              <div class="val" id="res-economia" style="color: #137333;">R$ 39.600</div>
+              <div class="kpi-label">Est. Gross Farm Revenue</div>
+              <div class="val" id="res-gross-rev">R$ 1.344.000</div>
             </div>
             <div class="kpi-mini">
-              <div class="kpi-label">Acumulado no Ciclo</div>
-              <div class="val" id="res-acumulado">R$ 360.000</div>
+              <div class="kpi-label">Est. Annual Interest Savings</div>
+              <div class="val" id="res-savings" style="color: #137333;">R$ 47.520</div>
             </div>
           </div>
 
+          <div class="tech-note" id="res-tech-note">
+            Calculated using Conab/Embrapa technical cost benchmarks capped by expected harvest repayment capacity (65% revenue coverage).
+          </div>
+
           <label class="optin-box">
-            <input type="checkbox" id="chk-boletim" checked onchange="updateProducerSim()" />
-            <span>Quero receber alertas gratuitos no WhatsApp sobre <strong>alta e queda da saca</strong>, clima e abertura de linhas do Plano Safra.</span>
+            <input type="checkbox" id="chk-newsletter" checked onchange="updateProducerSim()" />
+            <span>Send me free weekly WhatsApp alerts on <strong>commodity bag price swings</strong>, weather forecasts, and Plano Safra credit windows.</span>
           </label>
 
           <a id="btn-wpp-lead" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-            Falar com Atendimento Especializado
+            Speak with Technical Advisory
           </a>
 
           <p class="footnote">
-            Sujeito à análise documental (CAR, matrícula e capacidade de pagamento). Atendimento direto sem compromisso.
+            Preliminary feasibility estimate. Final approval depends on CAR status, land registry, and ZARC planting window verification.
           </p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         ABA 2: PAINEL INTERNO (CONTROLE DE REPASSE AO AGRÔNOMO)
+         TAB 2: INTERNAL PANEL (AGRONOMIST FEE CAP CONTROL)
     ========================================================== -->
-    <section id="view-interno" class="view-section">
+    <section id="view-internal" class="view-section">
       <div class="intro-block">
-        <h1>Gestão de Honorários e Teto do Agrônomo</h1>
-        <p>Simule o ganho líquido do escritório limitando o repasse técnico conforme o escopo (apenas assinatura ART ou acompanhamento de campo).</p>
+        <h1>Advisory Margin & Agronomist Fee Cap</h1>
+        <p>Simulate net consultancy margin while capping external agronomist payouts (ART signature only vs. full field monitoring).</p>
       </div>
 
       <div class="grid-2">
-        <!-- Controles Internos -->
+        <!-- Internal Controls -->
         <div class="card">
           <div class="card-title">
-            <span>Parâmetros da Operação</span>
-            <span id="int-perfil-badge" class="badge badge-medio">Médio</span>
+            <span>Deal Parameters</span>
+            <span id="int-profile-badge" class="badge badge-mid">Mid-Tier</span>
           </div>
 
           <div class="control-group">
             <div class="control-header">
-              <span class="control-label">Valor do Crédito Aprovado</span>
-              <span class="control-value" id="lbl-int-credito">R$ 360.000</span>
+              <span class="control-label">Approved Credit Volume</span>
+              <span class="control-value" id="lbl-int-credit">R$ 432.000</span>
             </div>
-            <input type="range" id="inp-int-credito" min="50000" max="5000000" step="10000" value="36000" oninput="updateInternalSim()" />
+            <input type="range" id="inp-int-credit" min="50000" max="5000000" step="10000" value="432000" oninput="updateInternalSim()" />
             <div class="range-limits">
-              <span>R$ 50 mil</span>
-              <span>R$ 2,5 mi</span>
-              <span>R$ 5 mi</span>
+              <span>R$ 50k</span>
+              <span>R$ 2.5M</span>
+              <span>R$ 5.0M</span>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-header">
-              <span class="control-label">Taxa de Consultoria Cobrada do Produtor</span>
-              <span class="control-value" id="lbl-int-taxa">1,5%</span>
+              <span class="control-label">Client Advisory Fee (%)</span>
+              <span class="control-value" id="lbl-int-fee">1.5%</span>
             </div>
-            <input type="range" id="inp-int-taxa" min="0.8" max="3.0" step="0.1" value="1.5" oninput="updateInternalSim()" />
+            <input type="range" id="inp-int-fee" min="0.8" max="3.0" step="0.1" value="1.5" oninput="updateInternalSim()" />
             <div class="range-limits">
-              <span>0,8%</span>
-              <span>1,8%</span>
-              <span>3,0%</span>
+              <span>0.8%</span>
+              <span>1.8%</span>
+              <span>3.0%</span>
             </div>
           </div>
 
           <div class="control-group">
-            <label class="control-label" style="display:block; margin-bottom:8px;">Escopo do Engenheiro Agrônomo Parceiro</label>
-            <div class="segmented" id="escopo-selector">
-              <div class="seg-option active" data-escopo="assinatura" onclick="selectEscopo(this)">Apenas Assinatura (ART)</div>
-              <div class="seg-option" data-escopo="acompanhamento" onclick="selectEscopo(this)">Assinatura + Acompanhamento</div>
+            <label class="control-label" style="display:block; margin-bottom:8px;">Partner Agronomist Scope</label>
+            <div class="segmented" id="scope-selector">
+              <div class="seg-option active" data-scope="signature" onclick="selectScope(this)">ART Signature Only</div>
+              <div class="seg-option" data-scope="monitoring" onclick="selectScope(this)">Signature + Field Visits</div>
             </div>
           </div>
 
           <div class="control-group" style="margin-bottom:0;">
             <div class="control-header">
-              <span class="control-label" id="lbl-teto-titulo">Teto Máximo do Agrônomo (por projeto)</span>
-              <span class="control-value" id="lbl-int-teto">R$ 1.800</span>
+              <span class="control-label">Agronomist Hard Cap (per project)</span>
+              <span class="control-value" id="lbl-int-cap">R$ 1,800</span>
             </div>
-            <input type="range" id="inp-int-teto" min="500" max="12000" step="100" value="1800" oninput="updateInternalSim()" />
+            <input type="range" id="inp-int-cap" min="500" max="12000" step="100" value="1800" oninput="updateInternalSim()" />
             <div class="range-limits">
               <span>R$ 500</span>
-              <span>R$ 6.000</span>
-              <span>R$ 12.000</span>
+              <span>R$ 6,000</span>
+              <span>R$ 12,000</span>
             </div>
           </div>
         </div>
 
-        <!-- Resultado Financeiro do Escritório -->
+        <!-- Net Margin Breakdown -->
         <div class="card">
           <div class="card-title">
-            <span>Divisão de Receita e Margem</span>
+            <span>Revenue Split & Net Margin</span>
           </div>
 
           <div class="kpi-box">
-            <div class="kpi-label">Margem Líquida da Consultoria (Seu Ganho)</div>
-            <div class="kpi-main" id="res-int-liquido">R$ 3.040</div>
-            <div class="kpi-sub" id="res-int-margem">Margem operacional: 56,3%</div>
+            <div class="kpi-label">Net Consultancy Margin (Your Take)</div>
+            <div class="kpi-main" id="res-int-net">R$ 4.032</div>
+            <div class="kpi-sub" id="res-int-margin">Operating margin: 62.2%</div>
           </div>
 
           <ul class="breakdown-list">
             <li>
-              <span>Honorário Bruto Cobrado</span>
-              <strong id="res-int-bruto">R$ 5.400</strong>
+              <span>Gross Advisory Fee Billed</span>
+              <strong id="res-int-gross">R$ 6.480</strong>
             </li>
             <li>
-              <span>Repasse Agrônomo (com teto aplicado)</span>
-              <span id="res-int-agronomo" style="color: #b06000; font-weight: 600;">- R$ 1.800</span>
+              <span>Agronomist Payout (capped)</span>
+              <span id="res-int-agro" style="color: #b06000; font-weight: 600;">- R$ 1.800</span>
             </li>
             <li>
-              <span>Taxa ART / CREA + Impostos Est. (8%)</span>
-              <span id="res-int-impostos">- R$ 560</span>
+              <span>ART / CREA Fee + Est. Taxes (8%)</span>
+              <span id="res-int-taxes">- R$ 648</span>
             </li>
             <li>
-              <span>Resultado Líquido Final</span>
-              <span id="res-int-final">R$ 3.040</span>
+              <span>Final Net Profit</span>
+              <span id="res-int-final">R$ 4.032</span>
             </li>
           </ul>
 
           <div class="rule-note" id="int-rule-desc">
-            <strong>Regra de Assinatura:</strong> Agrônomo recebe 25% do honorário bruto, limitado ao teto de R$ 1.800 por projeto (sem visitas de campo).
+            <strong>Signature Rule:</strong> Agronomist earns 25% of gross fee, hard-capped at R$ 1.800 per project (no field inspections).
           </div>
         </div>
       </div>
@@ -619,18 +638,64 @@
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO GERAL (ALTERE AQUI O NÚMERO DO WHATSAPP DE ATENDIMENTO)
-    // Formato: DDI + DDD + Número (somente dígitos)
+    // CONFIGURATION (SET YOUR WHATSAPP NUMBER: COUNTRY + AREA + NUMBER)
     // =========================================================================
     const WHATSAPP_NUMBER = "5535999999999";
 
-    // Estado da aplicação
-    let state = {
-      finalidade: "Custeio de Safra",
-      escopoAgronomo: "assinatura" // 'assinatura' ou 'acompanhamento'
+    // Technical benchmarks per crop (Reference cost/ha, ref price per unit, yield range)
+    const CROP_DATA = {
+      cafe: {
+        name: "Coffee (Arabica)",
+        unitLabel: "bags/ha",
+        costPerHaCusteio: 16500,
+        costPerHaInvest: 26000,
+        unitPrice: 1450, // Reference BRL per 60kg bag
+        minYield: 15,
+        midYield: 40,
+        maxYield: 65,
+        defaultYield: 32
+      },
+      soja: {
+        name: "Soybeans",
+        unitLabel: "bags/ha",
+        costPerHaCusteio: 5800,
+        costPerHaInvest: 9500,
+        unitPrice: 135, // Reference BRL per 60kg bag
+        minYield: 35,
+        midYield: 60,
+        maxYield: 85,
+        defaultYield: 58
+      },
+      milho: {
+        name: "Corn / Cereals",
+        unitLabel: "bags/ha",
+        costPerHaCusteio: 5200,
+        costPerHaInvest: 8500,
+        unitPrice: 68, // Reference BRL per 60kg bag
+        minYield: 60,
+        midYield: 110,
+        maxYield: 160,
+        defaultYield: 105
+      },
+      pecuaria: {
+        name: "Cattle / Pasture",
+        unitLabel: "@/ha/yr",
+        costPerHaCusteio: 3400,
+        costPerHaInvest: 6800,
+        unitPrice: 295, // Reference BRL per arroba
+        minYield: 8,
+        midYield: 20,
+        maxYield: 35,
+        defaultYield: 16
+      }
     };
 
-    // Formatador de Moeda BRL
+    let state = {
+      crop: "cafe",
+      purpose: "custeio", // 'custeio' or 'investimento'
+      agroScope: "signature" // 'signature' or 'monitoring'
+    };
+
     function formatBRL(value) {
       return value.toLocaleString("pt-BR", {
         style: "currency",
@@ -639,7 +704,6 @@
       });
     }
 
-    // Alternar entre Aba Produtor e Aba Interna
     function switchMode(mode, btn) {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -647,164 +711,178 @@
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
       document.getElementById("view-" + mode).classList.add("active");
 
-      // Sincroniza o valor simulado do produtor com o painel interno para facilitar análise
-      if (mode === "interno") {
-        const ha = Number(document.getElementById("inp-hectares").value);
-        const custo = Number(document.getElementById("inp-custo-ha").value);
-        const total = Math.min(5000000, Math.max(50000, ha * custo));
-        document.getElementById("inp-int-credito").value = total;
+      if (mode === "internal") {
+        const currentCreditText = document.getElementById("res-credit-limit").textContent.replace(/\D/g, "");
+        const numericCredit = Math.min(5000000, Math.max(50000, Number(currentCreditText) || 432000));
+        document.getElementById("inp-int-credit").value = numericCredit;
         updateInternalSim();
       }
     }
 
-    // Classificação de Perfil (Entrada / Médio / Avançado)
-    function classifyProfile(valorCredito) {
-      if (valorCredito <= 250000) {
+    // Classify producer profile based on Gross Farm Revenue (RBA) and credit volume
+    function classifyProducer(grossRevenue, creditLimit) {
+      if (grossRevenue <= 500000 && creditLimit <= 250000) {
         return {
-          nome: "Entrada",
-          badgeClass: "badge-entrada",
-          enquadramento: "Pronaf / Custeio Inicial"
+          tier: "Entry-Level",
+          badgeClass: "badge-entry",
+          bracket: "Pronaf (Family Farming / Low Rate)"
         };
-      } else if (valorCredito <= 3000000) {
+      } else if (grossRevenue <= 3000000 && creditLimit <= 1500000) {
         return {
-          nome: "Médio",
-          badgeClass: "badge-medio",
-          enquadramento: "Pronamp (Médio Produtor)"
+          tier: "Mid-Tier",
+          badgeClass: "badge-mid",
+          bracket: "Pronamp (Mid-Size Producer)"
         };
       } else {
         return {
-          nome: "Avançado",
-          badgeClass: "badge-avancado",
-          enquadramento: "Demais Produtores / BNDES / LCA"
+          tier: "Advanced",
+          badgeClass: "badge-adv",
+          bracket: "Corporate / BNDES / LCA Lines"
         };
       }
     }
 
     // =========================================================================
-    // LÓGICA DO SIMULADOR DO PRODUTOR
+    // PRODUCER SIMULATOR LOGIC
     // =========================================================================
-    function selectFinalidade(el) {
-      document.querySelectorAll("#finalidade-selector .seg-option").forEach(opt => opt.classList.remove("active"));
+    function selectCrop(el) {
+      document.querySelectorAll("#crop-selector .seg-option").forEach(opt => opt.classList.remove("active"));
       el.classList.add("active");
-      state.finalidade = el.getAttribute("data-val");
+      state.crop = el.getAttribute("data-crop");
+
+      const data = CROP_DATA[state.crop];
+      const yieldInput = document.getElementById("inp-yield");
+      yieldInput.min = data.minYield;
+      yieldInput.max = data.maxYield;
+      yieldInput.value = data.defaultYield;
+
+      document.getElementById("lbl-yield-title").textContent = `Expected Yield (${data.unitLabel})`;
+      document.getElementById("lim-yield-min").textContent = `${data.minYield} ${data.unitLabel}`;
+      document.getElementById("lim-yield-mid").textContent = `${data.midYield} ${data.unitLabel}`;
+      document.getElementById("lim-yield-max").textContent = `${data.maxYield} ${data.unitLabel}`;
+
+      updateProducerSim();
+    }
+
+    function selectPurpose(el) {
+      document.querySelectorAll("#purpose-selector .seg-option").forEach(opt => opt.classList.remove("active"));
+      el.classList.add("active");
+      state.purpose = el.getAttribute("data-purpose");
       updateProducerSim();
     }
 
     function updateProducerSim() {
       const ha = Number(document.getElementById("inp-hectares").value);
-      const custoHa = Number(document.getElementById("inp-custo-ha").value);
-      const anos = Number(document.getElementById("inp-anos").value);
-      const querBoletim = document.getElementById("chk-boletim").checked;
+      const yieldVal = Number(document.getElementById("inp-yield").value);
+      const wantsNewsletter = document.getElementById("chk-newsletter").checked;
+      const cropInfo = CROP_DATA[state.crop];
 
-      // Atualiza labels dos sliders
-      document.getElementById("lbl-hectares").textContent = ha + (ha === 1 ? " ha" : " ha");
-      document.getElementById("lbl-custo-ha").textContent = formatBRL(custoHa);
-      document.getElementById("lbl-anos").textContent = anos + (anos === 1 ? " safra" : " safras");
+      document.getElementById("lbl-hectares").textContent = `${ha} ha`;
+      document.getElementById("lbl-yield").textContent = `${yieldVal} ${cropInfo.unitLabel}`;
 
-      // Cálculos principais
-      const creditoAtual = ha * custoHa;
-      const acumulado = Math.round(creditoAtual * anos * (1 + 0.04 * (anos - 1)));
-      // Diferença média de ~11% a.a. entre juros subsidiados e linhas comerciais livres
-      const economiaJuros = Math.round(creditoAtual * 0.11 * anos);
+      // 1. Gross Farm Revenue (RBA) = Area * Yield * Reference Commodity Price
+      const grossRevenue = Math.round(ha * yieldVal * cropInfo.unitPrice);
 
-      const perfil = classifyProfile(creditoAtual);
+      // 2. Technical Cost Ceiling = Area * Official Cost/ha
+      const baseCostPerHa = state.purpose === "custeio" ? cropInfo.costPerHaCusteio : cropInfo.costPerHaInvest;
+      const technicalCeiling = ha * baseCostPerHa;
 
-      // Atualiza Badge
+      // 3. Bank Repayment Capacity Cap (banks typically cap crop costing at ~65% of expected harvest value)
+      const repaymentCap = state.purpose === "custeio"
+        ? Math.round(grossRevenue * 0.65)
+        : Math.round(grossRevenue * 1.15); // CapEx amortized over multi-year cash flow
+
+      const estimatedCredit = Math.max(15000, Math.min(technicalCeiling, repaymentCap));
+
+      // Estimated annual interest spread savings (~11% p.a. vs standard commercial credit)
+      const annualSavings = Math.round(estimatedCredit * 0.11);
+
+      const profile = classifyProducer(grossRevenue, estimatedCredit);
+
+      // Update UI
       const badgeEl = document.getElementById("prod-badge");
-      badgeEl.textContent = "Perfil " + perfil.nome;
-      badgeEl.className = "badge " + perfil.badgeClass;
+      badgeEl.textContent = `${profile.tier} Profile`;
+      badgeEl.className = "badge " + profile.badgeClass;
 
-      // Atualiza KPIs
-      document.getElementById("res-credito-atual").textContent = formatBRL(creditoAtual);
-      document.getElementById("res-enquadramento").textContent = "Enquadramento sugerido: " + perfil.enquadramento;
-      document.getElementById("res-economia").textContent = formatBRL(economiaJuros);
-      document.getElementById("res-acumulado").textContent = formatBRL(acumulado);
+      document.getElementById("res-credit-limit").textContent = formatBRL(estimatedCredit);
+      document.getElementById("res-bracket").textContent = `Suggested Bracket: ${profile.bracket}`;
+      document.getElementById("res-gross-rev").textContent = formatBRL(grossRevenue);
+      document.getElementById("res-savings").textContent = formatBRL(annualSavings);
 
-      // Monta mensagem estruturada para o WhatsApp
-      const boletimTexto = querBoletim
-        ? "Sim, quero receber alertas semanais de cotação da saca e Plano Safra."
-        : "No momento quero apenas avaliar o crédito.";
+      // Build structured WhatsApp message
+      const purposeLabel = state.purpose === "custeio" ? "Crop Costing (Custeio)" : "CapEx / Machinery (Investimento)";
+      const newsletterNote = wantsNewsletter
+        ? "Yes, add me to the weekly commodity price & Plano Safra alert list."
+        : "Credit evaluation only for now.";
 
       const msg =
-        `Olá! Fiz uma simulação no painel de Crédito Rural:\n` +
-        `• *Perfil:* ${perfil.nome} (${perfil.enquadramento})\n` +
-        `• *Finalidade:* ${state.finalidade}\n` +
-        `• *Área:* ${ha} hectares\n` +
-        `• *Potencial estimado:* ${formatBRL(creditoAtual)}\n` +
-        `• *Boletim de Mercado:* ${boletimTexto}\n\n` +
-        `Gostaria de verificar as condições para a minha propriedade.`;
+        `Hello FieldCap team! I just ran a Rural Credit simulation:\n` +
+        `• *Profile:* ${profile.tier} (${profile.bracket})\n` +
+        `• *Commodity:* ${cropInfo.name}\n` +
+        `• *Purpose:* ${purposeLabel}\n` +
+        `• *Area & Yield:* ${ha} ha @ ${yieldVal} ${cropInfo.unitLabel}\n` +
+        `• *Est. Gross Revenue (RBA):* ${formatBRL(grossRevenue)}\n` +
+        `• *Est. Credit Potential:* ${formatBRL(estimatedCredit)}\n` +
+        `• *Market Alerts:* ${newsletterNote}\n\n` +
+        `I would like to check bank eligibility for my farm.`;
 
-      const wppUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      document.getElementById("btn-wpp-lead").href = wppUrl;
+      document.getElementById("btn-wpp-lead").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
     // =========================================================================
-    // LÓGICA DO SIMULADOR INTERNO (CONTROLE DE REPASSE AO AGRÔNOMO)
+    // INTERNAL FEE SPLIT LOGIC
     // =========================================================================
-    function selectEscopo(el) {
-      document.querySelectorAll("#escopo-selector .seg-option").forEach(opt => opt.classList.remove("active"));
+    function selectScope(el) {
+      document.querySelectorAll("#scope-selector .seg-option").forEach(opt => opt.classList.remove("active"));
       el.classList.add("active");
-      state.escopoAgronomo = el.getAttribute("data-escopo");
+      state.agroScope = el.getAttribute("data-scope");
 
-      // Ajusta sugestão automática de teto conforme o escopo escolhido
-      const tetoInput = document.getElementById("inp-int-teto");
-      if (state.escopoAgronomo === "assinatura") {
-        tetoInput.value = 1800;
-      } else {
-        tetoInput.value = 4500;
-      }
+      const capInput = document.getElementById("inp-int-cap");
+      capInput.value = state.agroScope === "signature" ? 1800 : 4500;
       updateInternalSim();
     }
 
     function updateInternalSim() {
-      const credito = Number(document.getElementById("inp-int-credito").value);
-      const taxaPct = Number(document.getElementById("inp-int-taxa").value);
-      const tetoAgronomo = Number(document.getElementById("inp-int-teto").value);
+      const credit = Number(document.getElementById("inp-int-credit").value);
+      const feePct = Number(document.getElementById("inp-int-fee").value);
+      const agroCap = Number(document.getElementById("inp-int-cap").value);
 
-      document.getElementById("lbl-int-credito").textContent = formatBRL(credito);
-      document.getElementById("lbl-int-taxa").textContent = taxaPct.toFixed(1).replace(".", ",") + "%";
-      document.getElementById("lbl-int-teto").textContent = formatBRL(tetoAgronomo);
+      document.getElementById("lbl-int-credit").textContent = formatBRL(credit);
+      document.getElementById("lbl-int-fee").textContent = `${feePct.toFixed(1)}%`;
+      document.getElementById("lbl-int-cap").textContent = formatBRL(agroCap);
 
-      const perfil = classifyProfile(credito);
-      const badgeEl = document.getElementById("int-perfil-badge");
-      badgeEl.textContent = "Perfil " + perfil.nome;
-      badgeEl.className = "badge " + perfil.badgeClass;
+      const profile = classifyProducer(credit * 2, credit);
+      const badgeEl = document.getElementById("int-profile-badge");
+      badgeEl.textContent = profile.tier;
+      badgeEl.className = "badge " + profile.badgeClass;
 
-      // Honorário Bruto cobrado do cliente
-      const honorarioBruto = Math.round(credito * (taxaPct / 100));
+      const grossFee = Math.round(credit * (feePct / 100));
+      const baseAgroShare = state.agroScope === "signature" ? 0.25 : 0.45;
+      const uncappedAgro = Math.round(grossFee * baseAgroShare);
+      const finalAgroPayout = Math.min(uncappedAgro, agroCap);
 
-      // Cálculo do repasse ao Agrônomo com trava de teto máximo:
-      // - Apenas assinatura: 25% do honorário bruto, travado no teto definido
-      // - Assinatura + Acompanhamento: 45% do honorário bruto, travado no teto definido
-      const pctBaseAgronomo = state.escopoAgronomo === "assinatura" ? 0.25 : 0.45;
-      const repasseSemTrava = Math.round(honorarioBruto * pctBaseAgronomo);
-      const repasseFinalAgronomo = Math.min(repasseSemTrava, tetoAgronomo);
+      const artTax = 130;
+      const taxes = Math.round(grossFee * 0.08);
+      const netProfit = Math.max(0, grossFee - finalAgroPayout - artTax - taxes);
+      const marginPct = grossFee > 0 ? ((netProfit / grossFee) * 100).toFixed(1) : "0.0";
 
-      // Custos diretos: Taxa ART (~R$ 130 média) + Simples Nacional (~8% sobre receita líquida)
-      const taxaART = 130;
-      const impostos = Math.round(honorarioBruto * 0.08);
-      const custosTotais = repasseFinalAgronomo + taxaART + impostos;
-      const lucroLiquido = Math.max(0, honorarioBruto - custosTotais);
-      const margemPct = honorarioBruto > 0 ? ((lucroLiquido / honorarioBruto) * 100).toFixed(1) : "0.0";
+      document.getElementById("res-int-net").textContent = formatBRL(netProfit);
+      document.getElementById("res-int-margin").textContent = `Operating margin: ${marginPct}%`;
+      document.getElementById("res-int-gross").textContent = formatBRL(grossFee);
+      document.getElementById("res-int-agro").textContent = `- ${formatBRL(finalAgroPayout)}`;
+      document.getElementById("res-int-taxes").textContent = `- ${formatBRL(artTax + taxes)}`;
+      document.getElementById("res-int-final").textContent = formatBRL(netProfit);
 
-      // Atualiza UI
-      document.getElementById("res-int-liquido").textContent = formatBRL(lucroLiquido);
-      document.getElementById("res-int-margem").textContent = `Margem operacional: ${margemPct.replace(".", ",")}%`;
-      document.getElementById("res-int-bruto").textContent = formatBRL(honorarioBruto);
-      document.getElementById("res-int-agronomo").textContent = "- " + formatBRL(repasseFinalAgronomo);
-      document.getElementById("res-int-impostos").textContent = "- " + formatBRL(taxaART + impostos);
-      document.getElementById("res-int-final").textContent = formatBRL(lucroLiquido);
-
-      const travadoMsg = repasseSemTrava > tetoAgronomo ? " (Teto atingido!)" : "";
+      const capHitNote = uncappedAgro > agroCap ? " (Hard cap applied)" : "";
       const ruleEl = document.getElementById("int-rule-desc");
-      if (state.escopoAgronomo === "assinatura") {
-        ruleEl.innerHTML = `<strong>Regra de Assinatura:</strong> Agrônomo recebe 25% do honorário (${formatBRL(repasseSemTrava)}), limitado ao teto de <strong>${formatBRL(tetoAgronomo)}</strong>${travadoMsg}.`;
+      if (state.agroScope === "signature") {
+        ruleEl.innerHTML = `<strong>Signature Rule:</strong> Agronomist earns 25% of gross fee (${formatBRL(uncappedAgro)}), hard-capped at <strong>${formatBRL(agroCap)}</strong>${capHitNote}.`;
       } else {
-        ruleEl.innerHTML = `<strong>Regra de Acompanhamento:</strong> Agrônomo recebe 45% do honorário (${formatBRL(repasseSemTrava)}) para elaborar e realizar vistorias, limitado ao teto de <strong>${formatBRL(tetoAgronomo)}</strong>${travadoMsg}.`;
+        ruleEl.innerHTML = `<strong>Monitoring Rule:</strong> Agronomist earns 45% of gross fee (${formatBRL(uncappedAgro)}) including field inspections, hard-capped at <strong>${formatBRL(agroCap)}</strong>${capHitNote}.`;
       }
     }
 
-    // Inicializa ambos os simuladores ao carregar
+    // Initialize both views
     updateProducerSim();
     updateInternalSim();
   </script>
